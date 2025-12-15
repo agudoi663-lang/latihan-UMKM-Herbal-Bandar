@@ -1,0 +1,267 @@
+/*  SETUP & VARIABLES (Tema Utama)*/
+:root {
+  /* Palet Warna Herbal Premium */
+  --primary-dark: #1b4332;      /* Hijau Hutan Gelap (Text & Header) */
+  --primary-main: #2d6a4f;      /* Hijau Daun Utama */
+  --primary-light: #40916c;     /* Hijau Terang (Hover/Accent) */
+  --accent-gold: #d4a373;       /* Emas/Kayu (Tombol CTA) */
+  --accent-gold-hover: #b0804b;
+  
+  /* Backgrounds */
+  --bg-body: radial-gradient(circle at top left, #e8f5e9 0%, #f1f8f5 100%);
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  
+  /* Typography */
+  --font-main: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  
+  /* Effects */
+  --shadow-soft: 0 10px 30px rgba(27, 67, 50, 0.05);
+  --shadow-hover: 0 20px 40px rgba(27, 67, 50, 0.12);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset Dasar */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-body);
+  color: var(--primary-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Container Umum */
+.content, .header-inner, .footer-inner, .hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.content { margin-top: 40px; margin-bottom: 60px; }
+
+/*  HEADER & NAVIGASI (Unified) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(27, 67, 50, 0.95); /* Hijau Gelap Transparan */
+  backdrop-filter: blur(10px);        /* Efek Kaca */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+/* Brand & Logo */
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.site-title { 
+  margin: 0; font-size: 1.3rem; color: #fff; 
+  font-weight: 800; letter-spacing: -0.5px; text-decoration: none;
+}
+.site-tag { 
+  margin: 0; font-size: 0.85rem; color: rgba(255,255,255,0.75); 
+}
+
+.logo img {
+  height: 54px; width: auto; object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  padding: 6px;
+  transition: var(--transition);
+}
+.logo img:hover { transform: rotate(-3deg) scale(1.05); }
+
+/* Navigasi Menu */
+.main-nav ul {
+  list-style: none; display: flex; gap: 8px; margin: 0; padding: 0;
+}
+.main-nav a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+.main-nav a:hover, .main-nav a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* COMPONENTS (Buttons, Cards, Inputs) */
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-align: center;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-hover) 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(176, 128, 75, 0.3);
+}
+.btn.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(176, 128, 75, 0.4);
+}
+.btn.outline, .btn.ghost {
+  background: transparent;
+  border: 2px solid var(--primary-main);
+  color: var(--primary-main);
+}
+.btn.outline:hover {
+  background: var(--primary-main);
+  color: #fff;
+}
+
+/* Kartu Generic (Dasar untuk Produk/Blog/Fitur) */
+.card, .product-card, .about-card, .galeri-card, .form-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,0.03);
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card:hover, .product-card:hover, .about-card:hover, .galeri-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* HALAMAN: INDEX (Beranda) */
+.hero {
+  /* Ganti URL gambar di bawah dengan gambar hero kamu */
+  background: linear-gradient(rgba(27,67,50,0.7), rgba(27,67,50,0.5)), url('images/hero.jpg');
+  background-size: cover; background-position: center;
+  color: #fff;
+  padding: 100px 20px;
+  text-align: center;
+  margin-bottom: -60px; /* Pull effect for cards */
+  padding-bottom: 120px;
+}
+.hero h2 { font-size: 2.8rem; margin-bottom: 16px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.hero .lead { font-size: 1.15rem; margin-bottom: 24px; opacity: 0.9; max-width: 700px; margin-left: auto; margin-right: auto;}
+
+.intro-cards {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
+  position: relative; z-index: 10;
+}
+.card-img { width: 40%; object-fit: cover; min-height: 250px; }
+.card-body { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+.features { padding: 30px; }
+.features ul { padding-left: 20px; color: var(--primary-main); }
+.features li { margin-bottom: 10px; }
+
+/* HALAMAN: TENTANG KAMI */
+.about-card {
+  padding: 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafffa 100%);
+  position: relative;
+}
+.about-card h2 { color: var(--primary-main); font-size: 2rem; margin-top: 0; }
+.hr-fancy {
+  height: 2px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 30px 0; border: none;
+}
+
+/*  HALAMAN: PRODUK*/
+.products-hero { text-align: center; padding: 40px 0; }
+.catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+}
+.product-img { width: 100%; height: 220px; object-fit: cover; }
+.product-body { padding: 20px; }
+.product-body h3 { font-size: 1.2rem; margin: 0 0 8px; color: var(--primary-dark); }
+.product-body .desc { font-size: 0.9rem; color: #666; margin-bottom: 16px; }
+.meta { display: flex; justify-content: space-between; align-items: center; color: var(--primary-main); font-weight: bold; }
+
+/* Tabel Harga & Wishlist */
+.price-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border-radius: var(--radius-md); overflow: hidden; }
+.price-table th { background: var(--primary-main); color: #fff; padding: 12px; text-align: left; }
+.price-table td { padding: 12px; border-bottom: 1px solid #eee; }
+
+/* HALAMAN: GALERI */
+.galeri-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+}
+.galeri-card { position: relative; cursor: pointer; border: none; }
+.galeri-card img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+.galeri-card:hover img { transform: scale(1.1); }
+.galeri-card figcaption {
+  position: absolute; bottom: 0; left: 0; width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: #fff; padding: 20px;
+  transform: translateY(100%); opacity: 0;
+  transition: all 0.3s ease;
+}
+.galeri-card.tampil-caption figcaption, 
+.galeri-card:hover figcaption { transform: translateY(0); opacity: 1; }
+
+/* HALAMAN: KONTAK (Form Modern)*/
+.form-hero { text-align: center; padding: 40px 0; }
+.form-card { padding: 40px; max-width: 800px; margin: 0 auto; border-top: 5px solid var(--primary-main); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-row.full { grid-column: 1 / -1; }
+
+label { font-weight: 700; font-size: 0.85rem; color: var(--primary-dark); display: block; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; padding: 12px; border: 1px solid #ccc;
+  border-radius: 8px; font-family: inherit; font-size: 1rem;
+  transition: var(--transition);
+}
+input:focus, textarea:focus {
+  border-color: var(--primary-main);
+  outline: none; box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+/* Radio Button Chips */
+.radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.radio-label {
+  padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px;
+  cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+}
+.radio-label:has(input:checked) {
+  background: var(--primary-main); color: #fff; border-color: var(--primary-main);
+}
+
+/*FOOTER & RESPONSIVE */
+.site-footer {
+  margin-top: auto;
+  padding: 40px 0;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .header-inner { flex-direction: column; gap: 10px; }
+  .intro-cards { grid-template-columns: 1fr; margin-top: 20px; }
+  .card { flex-direction: column; }
+  .card-img { width: 100%; height: 200px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .hero { padding: 60px 20px; }
+  .hero h2 { font-size: 2rem; }
+}

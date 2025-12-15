@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galeri - Herbal Bandar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .gallery-item { position: relative; overflow: hidden; cursor: pointer; border-radius: 8px; }
+        .gallery-item img { transition: transform 0.5s ease; width: 100%; height: 250px; object-fit: cover; }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(25, 135, 84, 0.9); overflow: hidden;
+            width: 100%; height: 0; transition: .5s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .gallery-item:hover .gallery-overlay { height: 60px; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .text-overlay { color: white; font-size: 1rem; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/herbal-bandar.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top me-2 rounded">
+                Herbal Bandar
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 text-center">
+        <h2 class="mb-3 text-success">Galeri Kegiatan</h2>
+        <p class="text-muted mb-5">Intip proses produksi, kemasan, dan momen UMKM kami.</p>
+
+        <div class="row g-4">
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="images/galeriumkm1.jpg" alt="Proses Pengolahan">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Proses Pengolahan</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="imagesP/1.png" alt="Kemasan Premium">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Kemasan Premium</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="images/galeriumkm3.jpg" alt="Pameran Bandar">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Pameran Bandar</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="images/galeriumkm4.jpg" alt="Minuman Herbal">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Minuman Herbal</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="images/galeriumkm5.jpg" alt="Pameran Simpar">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Pameran Simpar</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="gallery-item shadow-sm">
+                    <img src="images/galeriumkm6.jpg" alt="Pengeringan Bahan">
+                    <div class="gallery-overlay">
+                        <div class="text-overlay">Pengeringan Bahan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Herbal Bandar. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
